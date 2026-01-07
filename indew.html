@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LizBuys Exclusive Reward</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #059669, #10b981, #34d399);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .btn {
+            transition: .15s ease-in-out;
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+        }
+
+        .fade-in {
+            animation: fade .6s ease-in-out;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer-links {
+            margin-top: 2rem;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            max-width: 500px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="box" class="max-w-lg w-full bg-white rounded-3xl shadow-2xl p-8 text-center border-t-8 border-emerald-600 fade-in">
+
+    <!-- Brand Header -->
+    <div class="mb-6">
+        <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full uppercase">Official Selection</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mt-4">
+            <span class="text-emerald-600">LizBuys</span> Rewards
+        </h1>
+    </div>
+
+    <p id="subtitle" class="text-gray-600 mb-6 text-lg font-medium">
+        Complete this quick 30-second survey to see if you qualify for a special gift! 🎁
+    </p>
+
+    <!-- Survey Content -->
+    <div id="survey-content">
+        <p id="question" class="text-xl sm:text-2xl font-bold text-gray-800 mb-8 min-h-[80px] flex items-center justify-center fade-in"></p>
+
+        <div id="buttons" class="space-y-4">
+            <button onclick="answer(true)" class="btn w-full py-4 rounded-xl text-xl text-white font-semibold bg-emerald-600 shadow-lg hover:bg-emerald-700">YES</button>
+            <button onclick="answer(false)" class="btn w-full py-4 rounded-xl text-xl text-white font-semibold bg-gray-400 shadow-lg hover:bg-gray-500">NO</button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mt-8">
+            <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+                <div id="progress" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p class="text-xs mt-3 font-bold text-gray-400 uppercase tracking-widest">Question <span id="step">1</span> of 3</p>
+        </div>
+    </div>
+
+    <!-- Processing Screen -->
+    <div id="loading" class="hidden py-10 fade-in">
+        <div class="animate-spin h-14 w-14 border-4 border-emerald-500 border-t-transparent rounded-full mx-auto mb-4"></div>
+        <p class="font-bold text-gray-700 text-xl tracking-tight">Checking LizBuys inventory...</p>
+        <p class="text-sm text-gray-500 mt-2">Allocating your unique reward ID...</p>
+    </div>
+
+    <!-- Final Result Screen -->
+    <div id="final" class="hidden fade-in mt-4">
+        <div class="bg-emerald-50 rounded-2xl p-6 mb-6">
+            <h2 class="text-3xl font-black text-emerald-600 mb-2">ELIGIBLE! 🎉</h2>
+            <p class="text-md text-gray-700 font-medium">Your <span class="font-bold">LizBuys</span> reward is ready and waiting.</p>
+        </div>
+
+        <a id="claimBtn"
+           href="https://www.ws5cujkl.com/25169HW/DMNB4S8/?sub1=landing_page&sub2=lizbuys_promo"
+           target="_blank"
+           class="block w-full py-5 text-2xl uppercase rounded-xl text-white font-bold shadow-2xl bg-gradient-to-r from-emerald-600 to-green-500 animate-bounce">
+            CLAIM YOUR REWARD NOW!
+        </a>
+
+        <p class="text-[10px] text-gray-400 mt-4 uppercase font-bold tracking-tighter">Limited supply available today. Please complete the next page carefully.</p>
+    </div>
+
+</div>
+
+<!-- Compliance Footer (Essential for Paid Ads) -->
+<div class="footer-links">
+    <div class="flex justify-center space-x-3 mb-2 underline">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Contact</a>
+    </div>
+    <p>This site is not part of the Facebook website or Facebook Inc. Additionally, This site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of FACEBOOK, Inc.</p>
+</div>
+
+<script>
+    // Your CPA Link
+    const CPA_LINK = "https://www.ws5cujkl.com/25169HW/DMNB4S8/?sub1=paid_traffic&sub2=lizbuys_direct"; 
+
+    // Questions matched to your "LizBuys" offer
+    const questions = [
+        "Do you shop online more than once a month?",
+        "Do you enjoy getting cashbacks and rewards on your purchases?",
+        "Would you like to claim an exclusive gift from LizBuys today?"
+    ];
+
+    let step = 0;
+
+    function loadQuestion() {
+        document.getElementById("question").innerText = questions[step];
+        document.getElementById("step").innerText = step + 1;
+        document.getElementById("progress").style.width = ((step + 1) / questions.length) * 100 + "%";
+    }
+
+    function answer(choice) {
+        step++;
+        if (step < questions.length) {
+            loadQuestion();
+        } else {
+            // Survey Complete
+            document.getElementById("survey-content").classList.add("hidden");
+            document.getElementById("loading").classList.remove("hidden");
+            document.getElementById("subtitle").innerText = "Success! Checking eligibility...";
+
+            setTimeout(() => {
+                document.getElementById("loading").classList.add("hidden");
+                document.getElementById("final").classList.remove("hidden");
+                document.getElementById("claimBtn").href = CPA_LINK;
+                document.getElementById("subtitle").innerText = "Reservation Confirmed ✔";
+            }, 2200);
+        }
+    }
+
+    // Initialize
+    loadQuestion();
+</script>
+
+</body>
+</html>
